@@ -67,7 +67,27 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 
 ---
 
-## Team Integration Contract (Members 2–5)
+## Team Integration & Module Stubs (Members 2–5)
+
+### Starter Stubs Ready in `src/`
+
+Interface stubs with exact function signatures, type hints, and return contracts are already committed in `src/` so every teammate can implement their module in parallel without guessing names or schemas:
+
+| Member | Module | Entry-Point Function | Status |
+| :--- | :--- | :--- | :--- |
+| **Member 1** | [`src/preprocessing.py`](src/preprocessing.py) | `preprocess_and_segment(image_path, config=None)` | Complete & Validated (1,410 images) |
+| **Member 2** | [`src/contours.py`](src/contours.py) | `analyze_contours(binary_mask, original)` | Stub ready |
+| **Member 3** | [`src/chain_and_hull.py`](src/chain_and_hull.py) | `compute_chain_and_hull(main_contour, area, original)` | Stub ready |
+| **Member 4** | [`src/descriptors.py`](src/descriptors.py) | `compute_descriptors(main_contour, area, perimeter, hull_area, solidity)` | Stub ready |
+| **Member 5** | [`src/pipeline.py`](src/pipeline.py) | `run_full_analysis(image_path)` (orchestrates Members 1 → 4) | Orchestrator wired |
+
+### Exact Data Contract & Non-Negotiable Rules
+
+- **Member 1 (`src/preprocessing.py`) is complete and validated:** `res["binary_mask"]` is always a 2D `np.uint8` array with values strictly in `{0, 255}` (0 border touches, 0 non-background internal holes).
+- **Member 2 (`src/contours.py`) must use `cv2.RETR_EXTERNAL` and `cv2.CHAIN_APPROX_NONE`:** This guarantees consecutive boundary points stay 8-connected for Member 3's Freeman 8-direction Chain Code (`0–7`).
+- **Members 2, 3, and 5 must draw overlays on `res["original"]`:** Never draw on a fresh `cv2.imread(image_path)` — `res["original"]` is the resized + 20 px white-padded BGR image whose `(H, W)` coordinates align **pixel-for-pixel** with `res["binary_mask"]`.
+
+### Member 1 Return Dictionary Schema
 
 `preprocess_and_segment(image_path, config=None) -> dict` returns:
 
@@ -109,7 +129,11 @@ leaf-analysis/
 │   └── validate_dataset.py     # Full-dataset batch validator & visual debugger
 ├── src/
 │   ├── __init__.py
-│   └── preprocessing.py        # Core Member 1 classical CV pipeline
+│   ├── preprocessing.py        # Member 1: Classical preprocessing & segmentation (complete)
+│   ├── contours.py             # Member 2: Contour detection & boundary extraction (stub)
+│   ├── chain_and_hull.py       # Member 3: Freeman Chain Code & Convex Hull (stub)
+│   ├── descriptors.py          # Member 4: Geometric shape descriptors (stub)
+│   └── pipeline.py             # Member 5: End-to-end pipeline orchestrator (Members 1 -> 4)
 ├── tests/
 │   └── test_preprocessing.py   # Automated unit & contract tests
 ├── .gitignore
