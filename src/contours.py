@@ -66,7 +66,10 @@ def analyze_contours(
     area = float(cv2.contourArea(main_contour))
     perimeter = float(cv2.arcLength(main_contour, closed=True))
 
-    contour_image = original.copy()
+    if original.ndim == 2:
+        contour_image = cv2.cvtColor(original, cv2.COLOR_GRAY2BGR)
+    else:
+        contour_image = original.copy()
     cv2.drawContours(
         contour_image,
         [main_contour],

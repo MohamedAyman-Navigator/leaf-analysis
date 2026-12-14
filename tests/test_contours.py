@@ -72,6 +72,23 @@ def test_synthetic_rectangle_contract_and_8_connectivity() -> None:
     assert not np.array_equal(res["contour_image"], original), "No contour drawn on contour_image!"
 
 
+def test_grayscale_original_fallback_draws_green_bgr_contour() -> None:
+    mask = np.zeros((160, 200), dtype=np.uint8)
+    cv2.rectangle(mask, (40, 30), (140, 120), 255, -1)
+    gray_original = np.full((160, 200), 240, dtype=np.uint8)
+    gray_snapshot = gray_original.copy()
+
+    res = analyze_contours(mask, gray_original)
+
+    assert np.array_equal(gray_original, gray_snapshot)
+    contour_img = res["contour_image"]
+    assert contour_img.shape == (160, 200, 3)
+    assert contour_img.dtype == np.uint8
+    # Verify green (B=0, G=255, R=0) contour pixels were drawn in color
+    green_pixels = np.all(contour_img == np.array([0, 255, 0], dtype=np.uint8), axis=2)
+    assert int(np.count_nonzero(green_pixels)) > 100
+
+
 def test_empty_mask_raises_value_error() -> None:
     empty_mask = np.zeros((100, 100), dtype=np.uint8)
     original = np.full((100, 100, 3), 255, dtype=np.uint8)
