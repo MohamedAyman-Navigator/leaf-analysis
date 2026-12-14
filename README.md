@@ -3,7 +3,8 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)
 ![NumPy 1.26](https://img.shields.io/badge/NumPy-1.26-013243?logo=numpy&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-7%20Passed-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-12%20Passed-0A9EDC?logo=pytest&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Workstation-009688?logo=fastapi&logoColor=white)
 ![Classical CV](https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32)
 
 Pure classical Computer Vision preprocessing and segmentation module (OpenCV + NumPy only — **zero ML/DL**) built for the 5-member **Leaf Shape Analysis System**.  
@@ -63,7 +64,7 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 | **Non-Background Internal Leaf Holes** | **0** |
 | **Images Preserving Legitimate White-Paper Pockets** | **243** |
 | **Flagged Anomalies** | **0** |
-| **Automated Test Suite (`pytest -v`)** | **7 / 7 Passed** |
+| **Automated Test Suite (`pytest -v`)** | **12 / 12 Passed** (7 preprocessing + 5 web API) |
 
 ---
 
@@ -124,6 +125,11 @@ main_contour = max(contours, key=cv2.contourArea)
 
 ```text
 leaf-analysis/
+├── app.py                      # FastAPI backend serving web/ and /api/* endpoints
+├── web/
+│   ├── index.html              # Dark Botanical CV Workstation (semantic HTML5)
+│   ├── styles.css              # Pure CSS3 obsidian-emerald workstation theme
+│   └── app.js                  # Vanilla ES6+ UI, compare slider, lightbox, CSV/JSON export
 ├── assets/                     # Curated debug strips rendered in this README
 ├── scripts/
 │   └── validate_dataset.py     # Full-dataset batch validator & visual debugger
@@ -135,7 +141,8 @@ leaf-analysis/
 │   ├── descriptors.py          # Member 4: Geometric shape descriptors (stub)
 │   └── pipeline.py             # Member 5: End-to-end pipeline orchestrator (Members 1 -> 4)
 ├── tests/
-│   └── test_preprocessing.py   # Automated unit & contract tests
+│   ├── test_preprocessing.py   # Automated Member 1 unit & contract tests
+│   └── test_web_api.py         # FastAPI backend & graceful-stub integration tests
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -146,6 +153,17 @@ leaf-analysis/
 ```powershell
 python -m pip install -r requirements.txt
 ```
+
+### Running the Web Workstation
+
+Launch the FastAPI server and open **`http://127.0.0.1:8000`** in your browser:
+
+```powershell
+uvicorn app:app --reload
+```
+
+- **Live today:** Upload any `.jpg`, `.png`, or `.tif`/`.tiff` leaf scan (or click **Run Sample Leaf**) to inspect all 5 Member 1 stages, drag the **Before/After Comparison Slider**, click any stage for the full-resolution lightbox, and export measurements to **CSV** or **JSON**.
+- **Auto-activating stubs:** Members 2–4 (`contours.py`, `chain_and_hull.py`, `descriptors.py`) gracefully report `Pending` in the UI and automatically light up as `Active` the moment teammates merge their implementations.
 
 ### Run Full-Dataset Validation (Read-Only)
 
