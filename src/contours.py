@@ -1,3 +1,10 @@
+"""Member 2: Contour Detection & Boundary Extraction.
+
+Classical Computer Vision module (OpenCV + NumPy only) that extracts the
+primary outer leaf contour and 8-connected boundary points from Member 1's
+clean binary mask.
+"""
+
 from __future__ import annotations
 
 from typing import Any
@@ -10,10 +17,38 @@ def analyze_contours(
     binary_mask: np.ndarray,
     original: np.ndarray,
 ) -> dict[str, Any]:
+    """Extract the primary outer leaf contour, area, perimeter, and overlay.
+
+    Args:
+        binary_mask: 2D ``np.uint8`` mask from Member 1 with values strictly in
+            ``{0, 255}`` (0 = background, 255 = leaf foreground), guaranteed to
+            have zero foreground pixels touching the outer 1-pixel border.
+        original: 3-channel BGR ``np.uint8`` image from Member 1 (resized and
+            padded), pixel-aligned with ``binary_mask``. Drawn onto a copy so
+            the caller's array is never mutated.
+
+    Returns:
+        Dictionary containing:
+            - ``main_contour`` (np.ndarray): Largest external contour ``(N, 1, 2)``.
+            - ``boundary_points`` (np.ndarray): 8-connected ``(N, 2)`` coordinates.
+            - ``area`` (float): Contour area via ``cv2.contourArea``.
+            - ``perimeter`` (float): Closed contour perimeter via ``cv2.arcLength``.
+            - ``contour_image`` (np.ndarray): BGR ``np.uint8`` copy of ``original``
+              with the detected contour drawn.
+    """
     if binary_mask is None or binary_mask.size == 0:
         raise ValueError("binary_mask is empty or None.")
     if original is None or original.size == 0:
         raise ValueError("original image is empty or None.")
+    if binary_mask.ndim != 2:
+        raise ValueError(
+            f"binary_mask must be a 2D array, got shape {binary_mask.shape}."
+        )
+    if original.shape[:2] != binary_mask.shape:
+        raise ValueError(
+            f"original spatial dimensions {original.shape[:2]} do not match "
+            f"binary_mask shape {binary_mask.shape}."
+        )
 
     mask = np.where(binary_mask > 0, 255, 0).astype(np.uint8)
 
