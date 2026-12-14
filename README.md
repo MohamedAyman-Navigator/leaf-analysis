@@ -1,4 +1,4 @@
-# Leaf Shape Analysis System — Member 1: Image Preprocessing & Segmentation
+# Leaf Shape Analysis System
 
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)
@@ -7,8 +7,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Workstation-009688?logo=fastapi&logoColor=white)
 ![Classical CV](https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32)
 
-Pure classical Computer Vision preprocessing and segmentation module (OpenCV + NumPy only — **zero ML/DL**) built for the 5-member **Leaf Shape Analysis System**.  
-Transforms raw leaf scans into distortion-free, border-safe, cleanly segmented `{0, 255}` binary masks validated across all **1,410 images** of the Swedish Leaf dataset with **0 errors and 0 anomalies**.
+A 5-member classical Computer Vision system (Python, OpenCV, and NumPy only — **zero ML/DL**) for end-to-end botanical leaf segmentation, contour extraction, Freeman Chain Code, convex hull, and geometric shape analysis.  
+Member 1 preprocessing (validated across all **1,410** Swedish Leaf images with `0` errors), Member 2 contour analysis, and the FastAPI + Vanilla HTML/CSS/JS desktop CV workstation are live today.
 
 ---
 
@@ -113,15 +113,15 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 > **IMPORTANT FOR MEMBERS 2, 3 & 5:**  
 > Always draw contours, convex hulls, bounding boxes, and GUI overlays directly on **`res["original"]`** — **never** on a fresh `cv2.imread(image_path)`! `res["original"]` is resized and 20 px-padded so its `(H, W)` coordinates align **pixel-for-pixel** with `res["binary_mask"]`.
 
-### 5-Line Quick-Start for Member 2 (Contour Detection & Chain Code)
+### Quick-Start for Member 3 (Chain Code & Convex Hull)
 
 ```python
-import cv2
 from src.preprocessing import preprocess_and_segment
+from src.contours import analyze_contours
 
-res = preprocess_and_segment(r"E:\Swedish\Train\Leaf 0\1000.jpg")
-contours, _ = cv2.findContours(res["binary_mask"], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-main_contour = max(contours, key=cv2.contourArea)
+s1 = preprocess_and_segment(r"E:\Swedish\Train\Leaf 0\1000.jpg")
+s2 = analyze_contours(s1["binary_mask"], s1["original"])
+# Pass s2["main_contour"], s2["area"], s1["original"] into compute_chain_and_hull()
 ```
 
 ---
