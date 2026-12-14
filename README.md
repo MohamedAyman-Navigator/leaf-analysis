@@ -3,7 +3,7 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)
 ![NumPy 1.26](https://img.shields.io/badge/NumPy-1.26-013243?logo=numpy&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-12%20Passed-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-18%20Passed-0A9EDC?logo=pytest&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Workstation-009688?logo=fastapi&logoColor=white)
 ![Classical CV](https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32)
 
@@ -64,23 +64,28 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 | **Non-Background Internal Leaf Holes** | **0** |
 | **Images Preserving Legitimate White-Paper Pockets** | **243** |
 | **Flagged Anomalies** | **0** |
-| **Automated Test Suite (`pytest -v`)** | **12 / 12 Passed** (7 preprocessing + 5 web API) |
+| **Automated Test Suite (`pytest -v`)** | **18 / 18 Passed** (7 preprocessing + 6 contours + 5 web API) |
 
 ---
 
-## Team Integration & Module Stubs (Members 2–5)
+## Project Status & Team Integration (Members 1–5)
 
-### Starter Stubs Ready in `src/`
+### Module Progress
 
-Interface stubs with exact function signatures, type hints, and return contracts are already committed in `src/` so every teammate can implement their module in parallel without guessing names or schemas:
-
-| Member | Module | Entry-Point Function | Status |
+| Member | Module(s) | Entry-Point / Scope | Status |
 | :--- | :--- | :--- | :--- |
-| **Member 1** | [`src/preprocessing.py`](src/preprocessing.py) | `preprocess_and_segment(image_path, config=None)` | Complete & Validated (1,410 images) |
-| **Member 2** | [`src/contours.py`](src/contours.py) | `analyze_contours(binary_mask, original)` | Stub ready |
-| **Member 3** | [`src/chain_and_hull.py`](src/chain_and_hull.py) | `compute_chain_and_hull(main_contour, area, original)` | Stub ready |
-| **Member 4** | [`src/descriptors.py`](src/descriptors.py) | `compute_descriptors(main_contour, area, perimeter, hull_area, solidity)` | Stub ready |
-| **Member 5** | [`src/pipeline.py`](src/pipeline.py) | `run_full_analysis(image_path)` (orchestrates Members 1 → 4) | Orchestrator wired |
+| **Member 1** | [`src/preprocessing.py`](src/preprocessing.py) | `preprocess_and_segment(image_path, config=None)` | **Completed & Validated** (1,410 Swedish Leaf images, `0` errors) |
+| **Member 2** | [`src/contours.py`](src/contours.py) | `analyze_contours(binary_mask, original)` — `cv2.RETR_EXTERNAL` + `cv2.CHAIN_APPROX_NONE`, returns `main_contour`, `boundary_points`, `area`, `perimeter`, `contour_image` with shape & grayscale guards | **Completed & Integrated** |
+| **Member 3** | [`src/chain_and_hull.py`](src/chain_and_hull.py) | `compute_chain_and_hull(main_contour, area, original)` | **Stub Ready** — awaiting Freeman 8-Direction Chain Code & Convex Hull PR |
+| **Member 4** | [`src/descriptors.py`](src/descriptors.py) | `compute_descriptors(main_contour, area, perimeter, hull_area, solidity)` | **Stub Ready** — awaiting Shape Descriptors PR |
+| **Member 5** | [`app.py`](app.py), [`src/pipeline.py`](src/pipeline.py), [`web/`](web/) | Live FastAPI + Vanilla HTML/CSS/JS workstation with graceful partial integration | **Live** (M1 & M2 active now; M3 & M4 auto-activate on merge) |
+
+### Teammate Contribution Workflow (Members 3 & 4)
+
+1. Pull the latest `main` and create a feature branch (`git checkout -b feat/chain-and-hull` or `feat/descriptors`).
+2. Edit **only** your assigned module in `src/` (`src/chain_and_hull.py` or `src/descriptors.py`) — keep the exact function signature and return dictionary keys.
+3. Run `pytest -v` locally to verify all tests pass (including `tests/test_web_api.py`, which automatically activates your stage).
+4. Push your branch and open a **Pull Request** into `main`.
 
 ### Exact Data Contract & Non-Negotiable Rules
 
@@ -127,22 +132,23 @@ main_contour = max(contours, key=cv2.contourArea)
 leaf-analysis/
 ├── app.py                      # FastAPI backend serving web/ and /api/* endpoints
 ├── web/
-│   ├── index.html              # Dark Botanical CV Workstation (semantic HTML5)
-│   ├── styles.css              # Pure CSS3 obsidian-emerald workstation theme
-│   └── app.js                  # Vanilla ES6+ UI, compare slider, lightbox, CSV/JSON export
+│   ├── index.html              # Desktop CV Studio UI (semantic HTML5)
+│   ├── styles.css              # Flat-pane warm charcoal + sage CSS3 theme
+│   └── app.js                  # Vanilla ES6+ UI, split slider, lightbox, CSV/JSON export
 ├── assets/                     # Curated debug strips rendered in this README
 ├── scripts/
 │   └── validate_dataset.py     # Full-dataset batch validator & visual debugger
 ├── src/
 │   ├── __init__.py
 │   ├── preprocessing.py        # Member 1: Classical preprocessing & segmentation (complete)
-│   ├── contours.py             # Member 2: Contour detection & boundary extraction (stub)
+│   ├── contours.py             # Member 2: Contour detection & 8-connected boundary (complete)
 │   ├── chain_and_hull.py       # Member 3: Freeman Chain Code & Convex Hull (stub)
 │   ├── descriptors.py          # Member 4: Geometric shape descriptors (stub)
 │   └── pipeline.py             # Member 5: End-to-end pipeline orchestrator (Members 1 -> 4)
 ├── tests/
-│   ├── test_preprocessing.py   # Automated Member 1 unit & contract tests
-│   └── test_web_api.py         # FastAPI backend & graceful-stub integration tests
+│   ├── test_preprocessing.py   # Member 1 unit & contract tests (7 tests)
+│   ├── test_contours.py        # Member 2 contour, 8-connectivity & guard tests (6 tests)
+│   └── test_web_api.py         # FastAPI backend & auto-activation tests (5 tests)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -154,7 +160,7 @@ leaf-analysis/
 python -m pip install -r requirements.txt
 ```
 
-### Running the Web Workstation
+### Running the Web App
 
 Launch the FastAPI server and open **`http://127.0.0.1:8000`** in your browser:
 
@@ -162,17 +168,19 @@ Launch the FastAPI server and open **`http://127.0.0.1:8000`** in your browser:
 uvicorn app:app --reload
 ```
 
-- **Live today:** Upload any `.jpg`, `.png`, or `.tif`/`.tiff` leaf scan (or click **Run Sample Leaf**) to inspect all 5 Member 1 stages, drag the **Before/After Comparison Slider**, click any stage for the full-resolution lightbox, and export measurements to **CSV** or **JSON**.
-- **Auto-activating stubs:** Members 2–4 (`contours.py`, `chain_and_hull.py`, `descriptors.py`) gracefully report `Pending` in the UI and automatically light up as `Active` the moment teammates merge their implementations.
+- **Live now (M1 & M2):** Upload any `.jpg`, `.png`, or `.tif`/`.tiff` leaf scan (or click **Run Sample**) to inspect all 5 Member 1 preprocessing stages plus Member 2's **Contour Overlay**, **Area (px²)**, and **Perimeter (px)**, compare layers with the **Before/After Split Slider**, zoom to full resolution, and export metrics to **CSV** or **JSON**.
+- **Auto-activating stubs (M3 & M4):** `chain_and_hull.py` and `descriptors.py` gracefully show `Pending` in the UI and automatically activate the moment teammates merge their PRs.
 
-### Run Full-Dataset Validation (Read-Only)
+### Testing & Verification
 
-```powershell
-python scripts/validate_dataset.py --data-dir "E:\Swedish" --out-dir "outputs"
-```
-
-### Run Unit & Contract Tests
+Run the full automated test suite (**18 passing tests** across `test_preprocessing.py`, `test_contours.py`, and `test_web_api.py`):
 
 ```powershell
 pytest -v
+```
+
+Run the read-only full-dataset validator across `E:\Swedish`:
+
+```powershell
+python scripts/validate_dataset.py --data-dir "E:\Swedish" --out-dir "outputs"
 ```
