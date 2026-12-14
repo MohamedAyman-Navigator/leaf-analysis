@@ -91,7 +91,6 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 
 - **Member 1 (`src/preprocessing.py`) is complete and validated:** `res["binary_mask"]` is always a 2D `np.uint8` array with values strictly in `{0, 255}` (0 border touches, 0 non-background internal holes).
 - **Member 2 (`src/contours.py`) must use `cv2.RETR_EXTERNAL` and `cv2.CHAIN_APPROX_NONE`:** This guarantees consecutive boundary points stay 8-connected for Member 3's Freeman 8-direction Chain Code (`0–7`).
-- **Members 2, 3, and 5 must draw overlays on `res["original"]`:** Never draw on a fresh `cv2.imread(image_path)` — `res["original"]` is the resized + 20 px white-padded BGR image whose `(H, W)` coordinates align **pixel-for-pixel** with `res["binary_mask"]`.
 
 ### Member 1 Return Dictionary Schema
 
