@@ -3,67 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leaf Shape Analysis System — Classical CV Workstation</title>
+  <title>Leaf Shape Analysis System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <!-- Top Navigation Bar -->
+  <!-- Compact 48px Top Bar -->
   <header class="topbar">
-    <div class="topbar-brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-        </svg>
-      </div>
-      <div>
-        <h1 class="brand-title">Leaf Shape Analysis System</h1>
-        <p class="brand-subtitle">Classical Computer Vision Workstation &middot; OpenCV + NumPy</p>
-      </div>
+    <div class="topbar-left">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+      <span class="brand-title">Leaf Shape Analysis System</span>
+      <span class="topbar-sep" aria-hidden="true">/</span>
+      <span class="topbar-sub mono">OpenCV + NumPy</span>
     </div>
 
-    <div class="topbar-center" id="statusPills" aria-label="Pipeline Module Status">
-      <span class="status-pill is-active" data-module="m1" title="src/preprocessing.py">
-        <span class="dot"></span>M1 &middot; Active
-      </span>
-      <span class="status-pill is-pending" data-module="m2" title="src/contours.py">
-        <span class="dot"></span>M2 &middot; Pending
-      </span>
-      <span class="status-pill is-pending" data-module="m3" title="src/chain_and_hull.py">
-        <span class="dot"></span>M3 &middot; Pending
-      </span>
-      <span class="status-pill is-pending" data-module="m4" title="src/descriptors.py">
-        <span class="dot"></span>M4 &middot; Pending
-      </span>
-    </div>
-
-    <div class="topbar-actions">
-      <button id="quickSampleBtn" class="btn btn-primary" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
-        </svg>
-        Run Sample Leaf
+    <div class="topbar-right">
+      <div class="status-strip mono" id="statusPills" aria-label="Pipeline Module Status">
+        <span class="status-item is-active" data-module="m1" title="Member 1: src/preprocessing.py">M1 <span class="status-glyph">●</span></span>
+        <span class="status-item is-pending" data-module="m2" title="Member 2: src/contours.py">M2 <span class="status-glyph">○</span></span>
+        <span class="status-item is-pending" data-module="m3" title="Member 3: src/chain_and_hull.py">M3 <span class="status-glyph">○</span></span>
+        <span class="status-item is-pending" data-module="m4" title="Member 4: src/descriptors.py">M4 <span class="status-glyph">○</span></span>
+      </div>
+      <button id="quickSampleBtn" class="btn btn-accent btn-sm" type="button">
+        Run Sample
       </button>
     </div>
   </header>
 
-  <!-- Asymmetric Workstation Grid -->
-  <main class="workstation">
-    <!-- Left Control Rail -->
-    <aside class="control-rail">
-      <!-- Upload Card -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Input Specimen</h2>
-          <span class="badge badge-mono">JPG &middot; PNG &middot; TIF</span>
+  <!-- Full-Bleed Split-Pane Desktop Studio -->
+  <div class="studio">
+    <!-- Fixed 280px Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Input Pane -->
+      <section class="pane-section">
+        <div class="pane-head">
+          <h2 class="pane-label">Input</h2>
+          <span class="mono muted-tag">JPG · PNG · TIF</span>
         </div>
-
         <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Upload leaf image">
           <input
             id="fileInput"
@@ -71,327 +55,263 @@
             accept=".jpg,.jpeg,.png,.tif,.tiff,.bmp,image/*"
             hidden
           />
-          <div class="drop-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-          </div>
-          <p class="drop-primary">Drop leaf scan here</p>
-          <p class="drop-secondary">or <span class="text-accent">browse local files</span></p>
-        </div>
-
-        <div class="sample-section">
-          <p class="section-label">Instant Sample Specimens</p>
-          <div id="sampleList" class="sample-list">
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line"></div>
-          </div>
+          <svg class="drop-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span class="drop-text">Drop image or <span class="accent-link">browse</span></span>
         </div>
       </section>
 
-      <!-- File Metadata Card -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Specimen Metadata</h2>
-          <span id="latencyBadge" class="badge badge-mono">-- ms</span>
+      <!-- Samples Pane -->
+      <section class="pane-section">
+        <div class="pane-head">
+          <h2 class="pane-label">Samples</h2>
         </div>
-        <dl class="meta-list">
-          <div class="meta-row">
+        <div id="sampleList" class="sample-list">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+      </section>
+
+      <!-- File Info Pane -->
+      <section class="pane-section pane-grow">
+        <div class="pane-head">
+          <h2 class="pane-label">File Info</h2>
+          <span id="latencyBadge" class="mono muted-tag">-- ms</span>
+        </div>
+        <dl class="kv-list">
+          <div class="kv-row">
             <dt>File</dt>
-            <dd id="metaFilename" class="mono">No specimen loaded</dd>
+            <dd id="metaFilename" class="mono">—</dd>
           </div>
-          <div class="meta-row">
-            <dt>Original Size</dt>
-            <dd id="metaOrigSize" class="mono">&mdash;</dd>
+          <div class="kv-row">
+            <dt>Original</dt>
+            <dd id="metaOrigSize" class="mono">—</dd>
           </div>
-          <div class="meta-row">
-            <dt>Processed Size</dt>
-            <dd id="metaProcSize" class="mono">&mdash;</dd>
+          <div class="kv-row">
+            <dt>Processed</dt>
+            <dd id="metaProcSize" class="mono">—</dd>
           </div>
-          <div class="meta-row">
-            <dt>Safety Border</dt>
-            <dd id="metaPad" class="mono">&mdash;</dd>
+          <div class="kv-row">
+            <dt>Padding</dt>
+            <dd id="metaPad" class="mono">—</dd>
           </div>
         </dl>
       </section>
-
-      <!-- Export & Actions Card -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Export Measurements</h2>
-        </div>
-        <p class="card-desc">
-          Download structured geometric measurements from all active pipeline stages.
-        </p>
-        <div class="btn-row">
-          <button id="exportCsvBtn" class="btn btn-secondary" type="button" disabled>
-            Export CSV
-          </button>
-          <button id="exportJsonBtn" class="btn btn-secondary" type="button" disabled>
-            Export JSON
-          </button>
-        </div>
-      </section>
     </aside>
 
-    <!-- Right Analysis Canvas -->
-    <div class="analysis-canvas">
-      <!-- Visual Inspector Card -->
-      <section class="card inspector-card">
-        <div class="inspector-top">
-          <div>
-            <h2 class="card-title">Multi-Stage Visual Inspector</h2>
-            <p class="card-subtitle">Click any rendered image to inspect at full resolution</p>
-          </div>
-          <div class="mode-switch" role="tablist" aria-label="Inspector View Mode">
-            <button id="modeSingleBtn" class="mode-btn is-active" type="button">
-              Stage View
-            </button>
-            <button id="modeCompareBtn" class="mode-btn" type="button">
-              Before / After Slider
-            </button>
-          </div>
-        </div>
-
-        <!-- Stage Tabs -->
+    <!-- Main Right Workspace -->
+    <main class="workspace">
+      <!-- 40px Canvas Toolbar -->
+      <div class="canvas-toolbar">
         <div id="stageTabs" class="stage-tabs" role="tablist" aria-label="Pipeline Stages">
           <button class="stage-tab is-active" data-stage="original" type="button">Original</button>
           <button class="stage-tab" data-stage="gray" type="button">Grayscale</button>
           <button class="stage-tab" data-stage="binary_raw" type="button">Raw Otsu</button>
           <button class="stage-tab" data-stage="binary_mask" type="button">Final Mask</button>
-          <button class="stage-tab" data-stage="segmented_leaf" type="button">Segmented Leaf</button>
-          <button class="stage-tab is-stub" data-stage="contour_image" type="button">
-            Contour Overlay <span class="tab-tag">M2</span>
+          <button class="stage-tab" data-stage="segmented_leaf" type="button">Segmented</button>
+          <button class="stage-tab" data-stage="contour_image" type="button">
+            Contours <span class="tab-code mono">M2</span>
           </button>
-          <button class="stage-tab is-stub" data-stage="hull_image" type="button">
-            Convex Hull <span class="tab-tag">M3</span>
+          <button class="stage-tab" data-stage="hull_image" type="button">
+            Convex Hull <span class="tab-code mono">M3</span>
           </button>
         </div>
 
-        <!-- Compare Target Selector (visible only in Compare mode) -->
-        <div id="compareControls" class="compare-controls hidden">
-          <span class="section-label">Compare Original Against:</span>
-          <div class="compare-pills">
-            <button class="pill-btn is-active" data-compare-target="binary_mask" type="button">Final Mask</button>
-            <button class="pill-btn" data-compare-target="segmented_leaf" type="button">Segmented Leaf</button>
-            <button class="pill-btn" data-compare-target="binary_raw" type="button">Raw Otsu</button>
+        <div class="toolbar-right">
+          <!-- Compare Target Selector (only visible in Split mode) -->
+          <div id="compareControls" class="compare-targets hidden">
+            <span class="muted-tag">vs</span>
+            <button class="seg-btn is-active" data-compare-target="binary_mask" type="button">Mask</button>
+            <button class="seg-btn" data-compare-target="segmented_leaf" type="button">Segmented</button>
+            <button class="seg-btn" data-compare-target="binary_raw" type="button">Raw</button>
           </div>
+
+          <div class="seg-group" role="tablist" aria-label="View Mode">
+            <button id="modeSingleBtn" class="seg-btn is-active" type="button">Single</button>
+            <button id="modeCompareBtn" class="seg-btn" type="button">Split</button>
+          </div>
+
+          <button id="zoomBtn" class="btn btn-ghost btn-sm" type="button" title="Inspect full resolution" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            Zoom
+          </button>
+        </div>
+      </div>
+
+      <!-- Technical Dot-Grid Image Viewport -->
+      <section id="viewport" class="viewport">
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+          <p class="empty-title">No image loaded</p>
+          <p class="empty-sub">Drop a leaf scan in the sidebar or click <strong>Run Sample</strong>.</p>
         </div>
 
-        <!-- Stage Viewport -->
-        <div id="viewport" class="viewport">
-          <!-- Empty State -->
-          <div id="emptyState" class="empty-state">
-            <div class="empty-ring">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-              </svg>
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+          <div class="spinner"></div>
+          <span class="mono">Processing…</span>
+        </div>
+
+        <!-- Single Stage View -->
+        <div id="singleStageView" class="single-stage-view hidden">
+          <img id="stageImage" class="stage-img" alt="Selected pipeline stage output" />
+        </div>
+
+        <!-- Pending Module State -->
+        <div id="pendingStageView" class="pending-stage-view hidden">
+          <span class="pending-tag mono">PENDING</span>
+          <p id="pendingStageTitle" class="pending-title">Awaiting Module</p>
+          <p id="pendingStageMsg" class="pending-sub">Activates automatically once merged.</p>
+        </div>
+
+        <!-- Before / After Split Slider -->
+        <div id="compareView" class="compare-view hidden">
+          <div id="compareContainer" class="compare-container">
+            <img id="compareBaseImg" class="compare-img" alt="Original image" />
+            <div id="compareOverlayWrap" class="compare-overlay-wrap">
+              <img id="compareOverlayImg" class="compare-img" alt="Comparison layer" />
             </div>
-            <h3>Ready for Specimen Analysis</h3>
-            <p>Drop a leaf scan on the left or click <strong>Run Sample Leaf</strong> to inspect all classical CV stages.</p>
-          </div>
-
-          <!-- Loading Skeleton -->
-          <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
-            <div class="spinner"></div>
-            <p class="mono">Running classical OpenCV pipeline&hellip;</p>
-          </div>
-
-          <!-- Single Stage Image Container -->
-          <div id="singleStageView" class="single-stage-view hidden">
-            <img id="stageImage" class="stage-img" alt="Selected pipeline stage output" />
-            <div class="zoom-hint mono">Click to zoom</div>
-          </div>
-
-          <!-- Pending Module Placeholder -->
-          <div id="pendingStageView" class="pending-stage-view hidden">
-            <span class="badge badge-amber">Module Pending</span>
-            <h3 id="pendingStageTitle">Awaiting Teammate Module</h3>
-            <p id="pendingStageMsg">This stage will activate automatically once its module is merged.</p>
-          </div>
-
-          <!-- Interactive Before/After Comparison Slider -->
-          <div id="compareView" class="compare-view hidden">
-            <div id="compareContainer" class="compare-container">
-              <img id="compareBaseImg" class="compare-img" alt="Original specimen" />
-              <div id="compareOverlayWrap" class="compare-overlay-wrap">
-                <img id="compareOverlayImg" class="compare-img" alt="Segmented comparison layer" />
-              </div>
-              <div id="compareHandle" class="compare-handle" role="slider" aria-label="Before and after split slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-                <div class="compare-line"></div>
-                <div class="compare-knob" aria-hidden="true">&#8596;</div>
-              </div>
-              <span class="compare-label label-left mono">Original</span>
-              <span id="compareRightLabel" class="compare-label label-right mono">Final Mask</span>
+            <div
+              id="compareHandle"
+              class="compare-handle"
+              role="slider"
+              aria-label="Before and after split slider"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              tabindex="0"
+            >
+              <div class="compare-line"></div>
+              <div class="compare-grip" aria-hidden="true"></div>
             </div>
+            <span class="compare-tag tag-left mono">Original</span>
+            <span id="compareRightLabel" class="compare-tag tag-right mono">Final Mask</span>
           </div>
         </div>
       </section>
 
-      <!-- Bottom Split: Measurements Dashboard + Chain Code Panel -->
-      <div class="bottom-grid">
-        <!-- Geometric Measurements Dashboard -->
-        <section class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Geometric Measurements</h2>
-              <p class="card-subtitle">Stage 1 live metrics &middot; Stages 2–4 auto-populate when merged</p>
+      <!-- Bottom Split Drawer: Measurements + Chain Code -->
+      <section class="bottom-drawer">
+        <!-- Measurements Pane -->
+        <div class="drawer-pane">
+          <div class="pane-head">
+            <h2 class="pane-label">Measurements</h2>
+            <div class="head-actions">
+              <button id="exportCsvBtn" class="btn btn-ghost btn-xs mono" type="button" disabled>CSV</button>
+              <button id="exportJsonBtn" class="btn btn-ghost btn-xs mono" type="button" disabled>JSON</button>
             </div>
           </div>
 
-          <!-- KPI Cards (Stage 1 Live) -->
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <span class="kpi-label">Otsu Threshold</span>
-              <span id="kpiOtsu" class="kpi-value mono">&mdash;</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Foreground Coverage</span>
-              <span id="kpiCoverage" class="kpi-value mono">&mdash;</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Scale Factor</span>
-              <span id="kpiScale" class="kpi-value mono">&mdash;</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-label">Border Padding</span>
-              <span id="kpiPad" class="kpi-value mono">&mdash;</span>
-            </div>
-          </div>
-
-          <!-- Full Structured Measurements Table -->
-          <div class="table-wrap">
-            <table class="metrics-table">
-              <thead>
-                <tr>
-                  <th>Metric</th>
-                  <th>Stage</th>
-                  <th class="align-right">Value</th>
-                </tr>
-              </thead>
+          <div class="table-scroll">
+            <table class="data-table">
               <tbody id="metricsTableBody">
+                <tr class="group-row"><td colspan="2">Segmentation</td></tr>
                 <tr>
                   <td>Otsu Threshold</td>
-                  <td><span class="stage-chip active">M1</span></td>
-                  <td class="align-right mono" data-metric="otsu_threshold">&mdash;</td>
+                  <td class="val mono" data-metric="otsu_threshold">—</td>
                 </tr>
                 <tr>
                   <td>Foreground Coverage</td>
-                  <td><span class="stage-chip active">M1</span></td>
-                  <td class="align-right mono" data-metric="coverage_percent">&mdash;</td>
+                  <td class="val mono" data-metric="coverage_percent">—</td>
                 </tr>
                 <tr>
                   <td>Scale Factor</td>
-                  <td><span class="stage-chip active">M1</span></td>
-                  <td class="align-right mono" data-metric="scale_factor">&mdash;</td>
+                  <td class="val mono" data-metric="scale_factor">—</td>
                 </tr>
                 <tr>
                   <td>Processed Resolution</td>
-                  <td><span class="stage-chip active">M1</span></td>
-                  <td class="align-right mono" data-metric="processed_resolution">&mdash;</td>
+                  <td class="val mono" data-metric="processed_resolution">—</td>
                 </tr>
+
+                <tr class="group-row"><td colspan="2">Contour &amp; Hull</td></tr>
                 <tr>
                   <td>Area (px&sup2;)</td>
-                  <td><span class="stage-chip pending" data-chip="m2">M2</span></td>
-                  <td class="align-right mono" data-metric="area">Pending</td>
+                  <td class="val mono is-muted" data-metric="area">Pending</td>
                 </tr>
                 <tr>
                   <td>Perimeter (px)</td>
-                  <td><span class="stage-chip pending" data-chip="m2">M2</span></td>
-                  <td class="align-right mono" data-metric="perimeter">Pending</td>
+                  <td class="val mono is-muted" data-metric="perimeter">Pending</td>
                 </tr>
                 <tr>
                   <td>Convex Hull Area (px&sup2;)</td>
-                  <td><span class="stage-chip pending" data-chip="m3">M3</span></td>
-                  <td class="align-right mono" data-metric="hull_area">Pending</td>
+                  <td class="val mono is-muted" data-metric="hull_area">Pending</td>
                 </tr>
                 <tr>
                   <td>Solidity</td>
-                  <td><span class="stage-chip pending" data-chip="m3">M3</span></td>
-                  <td class="align-right mono" data-metric="solidity">Pending</td>
+                  <td class="val mono is-muted" data-metric="solidity">Pending</td>
                 </tr>
+
+                <tr class="group-row"><td colspan="2">Shape Descriptors</td></tr>
                 <tr>
                   <td>Circularity</td>
-                  <td><span class="stage-chip pending" data-chip="m4">M4</span></td>
-                  <td class="align-right mono" data-metric="circularity">Pending</td>
+                  <td class="val mono is-muted" data-metric="circularity">Pending</td>
                 </tr>
                 <tr>
                   <td>Aspect Ratio</td>
-                  <td><span class="stage-chip pending" data-chip="m4">M4</span></td>
-                  <td class="align-right mono" data-metric="aspect_ratio">Pending</td>
+                  <td class="val mono is-muted" data-metric="aspect_ratio">Pending</td>
                 </tr>
                 <tr>
                   <td>Extent</td>
-                  <td><span class="stage-chip pending" data-chip="m4">M4</span></td>
-                  <td class="align-right mono" data-metric="extent">Pending</td>
+                  <td class="val mono is-muted" data-metric="extent">Pending</td>
                 </tr>
                 <tr>
                   <td>Equivalent Diameter (px)</td>
-                  <td><span class="stage-chip pending" data-chip="m4">M4</span></td>
-                  <td class="align-right mono" data-metric="equivalent_diameter">Pending</td>
+                  <td class="val mono is-muted" data-metric="equivalent_diameter">Pending</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
 
-        <!-- Freeman 8-Direction Chain Code Panel (Member 3) -->
-        <section class="card chain-card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Freeman 8-Direction Chain Code</h2>
-              <p class="card-subtitle">8-connected boundary encoding (0&ndash;7)</p>
-            </div>
-            <div class="chain-header-right">
-              <span id="chainLengthBadge" class="badge badge-mono">0 pts</span>
-              <button id="copyChainBtn" class="btn btn-sm btn-secondary" type="button" disabled>
-                Copy Code
-              </button>
+        <!-- Freeman Chain Code Pane -->
+        <div class="drawer-pane">
+          <div class="pane-head">
+            <h2 class="pane-label">Freeman Chain Code</h2>
+            <div class="head-actions">
+              <span id="chainLengthBadge" class="mono muted-tag">Pending</span>
+              <button id="copyChainBtn" class="btn btn-ghost btn-xs" type="button" disabled>Copy</button>
             </div>
           </div>
 
-          <!-- Placeholder State when Member 3 is stubbed -->
           <div id="chainPendingState" class="chain-pending">
-            <span class="badge badge-amber">Awaiting Member 3</span>
+            <span class="pending-tag mono">M3 PENDING</span>
             <p>
-              Implement <code>compute_chain_and_hull()</code> in
-              <code>src/chain_and_hull.py</code> to unlock live Freeman 8-direction
-              Chain Code inspection and directional distribution histograms.
+              Awaiting <code>compute_chain_and_hull()</code> in <code>src/chain_and_hull.py</code>.
             </p>
           </div>
 
-          <!-- Active Chain Code Content -->
           <div id="chainActiveState" class="chain-active hidden">
             <pre id="chainCodeBox" class="chain-code-box mono"></pre>
-            <div class="chart-section">
-              <p class="section-label">Direction Frequency (0 &ndash; 7)</p>
+            <div class="chart-wrap">
+              <div class="chart-label">Direction Frequency (0–7)</div>
               <div id="chainFreqChart" class="freq-chart"></div>
             </div>
           </div>
-        </section>
-      </div>
-    </div>
-  </main>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <!-- Full-Resolution Lightbox Modal -->
-  <div id="lightboxModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full resolution image viewer">
+  <div id="lightboxModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Full resolution preview">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox-dialog">
-      <div class="lightbox-header">
-        <div>
-          <h3 id="lightboxTitle" class="lightbox-title">Stage Preview</h3>
-          <span id="lightboxMeta" class="mono lightbox-meta"></span>
+      <div class="lightbox-head">
+        <div class="lightbox-title-wrap">
+          <span id="lightboxTitle" class="lightbox-title">Stage Preview</span>
+          <span id="lightboxMeta" class="mono muted-tag"></span>
         </div>
-        <div class="lightbox-actions">
-          <a id="lightboxDownloadBtn" class="btn btn-sm btn-primary" download="leaf_stage.png">
-            Download PNG
-          </a>
-          <button id="lightboxCloseBtn" class="btn btn-sm btn-secondary" type="button" aria-label="Close modal">
-            Close (Esc)
-          </button>
+        <div class="head-actions">
+          <a id="lightboxDownloadBtn" class="btn btn-accent btn-xs" download="leaf_stage.png">Download PNG</a>
+          <button id="lightboxCloseBtn" class="btn btn-ghost btn-xs" type="button">Close</button>
         </div>
       </div>
       <div class="lightbox-body">
