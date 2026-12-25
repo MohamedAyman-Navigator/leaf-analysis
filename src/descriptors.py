@@ -56,7 +56,7 @@ def compute_descriptors(
     circularity = 4.0 * np.pi * area / perimeter**2 if perimeter > 0 else 0.0
     aspect_ratio = w / h if h > 0 else 0.0
     extent = area / (w * h) if w * h > 0 else 0.0
-    equivalent_diameter = float(np.sqrt(4.0 * area / np.pi))
+    equivalent_diameter = float(np.sqrt(4.0 * max(0.0, float(area)) / np.pi))
 
     # Rotation-independent length/width from the minimum-area rectangle.
     side_a, side_b = cv2.minAreaRect(main_contour)[1]

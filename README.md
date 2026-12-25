@@ -3,12 +3,12 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)
 ![NumPy 1.26](https://img.shields.io/badge/NumPy-1.26-013243?logo=numpy&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-18%20Passed-0A9EDC?logo=pytest&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-25%20Passed-0A9EDC?logo=pytest&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Workstation-009688?logo=fastapi&logoColor=white)
 ![Classical CV](https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32)
 
-A 5-member classical Computer Vision system (Python, OpenCV, and NumPy only — **zero ML/DL**) for end-to-end botanical leaf segmentation, contour extraction, Freeman Chain Code, convex hull, and geometric shape analysis.  
-Member 1 preprocessing (validated across all **1,410** Swedish Leaf images with `0` errors), Member 2 contour analysis, and the FastAPI + Vanilla HTML/CSS/JS desktop CV workstation are live today.
+A 5-member classical Computer Vision system (Python, OpenCV, and NumPy only — **zero ML/DL**) for end-to-end botanical leaf segmentation, contour extraction, Freeman 8-direction Chain Code, convex hull, and geometric shape analysis.  
+All 5 modules are **completed, integrated, and live** — validated across all **1,410** Swedish Leaf images (`0` errors) and **25 passing automated tests**, with a flat-pane FastAPI + Vanilla HTML/CSS/JS Desktop CV Studio.
 
 ---
 
@@ -64,7 +64,7 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 | **Non-Background Internal Leaf Holes** | **0** |
 | **Images Preserving Legitimate White-Paper Pockets** | **243** |
 | **Flagged Anomalies** | **0** |
-| **Automated Test Suite (`pytest -v`)** | **18 / 18 Passed** (7 preprocessing + 6 contours + 5 web API) |
+| **Automated Test Suite (`pytest -v`)** | **25 / 25 Passed** (7 preprocessing + 6 contours + 4 chain & hull + 3 descriptors + 5 web API) |
 
 ---
 
@@ -74,18 +74,11 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 
 | Member | Module(s) | Entry-Point / Scope | Status |
 | :--- | :--- | :--- | :--- |
-| **Member 1** | [`src/preprocessing.py`](src/preprocessing.py) | `preprocess_and_segment(image_path, config=None)` | **Completed & Validated** (1,410 Swedish Leaf images, `0` errors) |
-| **Member 2** | [`src/contours.py`](src/contours.py) | `analyze_contours(binary_mask, original)` — `cv2.RETR_EXTERNAL` + `cv2.CHAIN_APPROX_NONE`, returns `main_contour`, `boundary_points`, `area`, `perimeter`, `contour_image` with shape & grayscale guards | **Completed & Integrated** |
-| **Member 3** | [`src/chain_and_hull.py`](src/chain_and_hull.py) | `compute_chain_and_hull(main_contour, area, original)` | **Stub Ready** — awaiting Freeman 8-Direction Chain Code & Convex Hull PR |
-| **Member 4** | [`src/descriptors.py`](src/descriptors.py) | `compute_descriptors(main_contour, area, perimeter, hull_area, solidity)` | **Stub Ready** — awaiting Shape Descriptors PR |
-| **Member 5** | [`app.py`](app.py), [`src/pipeline.py`](src/pipeline.py), [`web/`](web/) | Live FastAPI + Vanilla HTML/CSS/JS workstation with graceful partial integration | **Live** (M1 & M2 active now; M3 & M4 auto-activate on merge) |
-
-### Teammate Contribution Workflow (Members 3 & 4)
-
-1. Pull the latest `main` and create a feature branch (`git checkout -b feat/chain-and-hull` or `feat/descriptors`).
-2. Edit **only** your assigned module in `src/` (`src/chain_and_hull.py` or `src/descriptors.py`) — keep the exact function signature and return dictionary keys.
-3. Run `pytest -v` locally to verify all tests pass (including `tests/test_web_api.py`, which automatically activates your stage).
-4. Push your branch and open a **Pull Request** into `main`.
+| **Member 1** | [`src/preprocessing.py`](src/preprocessing.py) | `preprocess_and_segment(image_path, config=None)` — aspect-ratio resize, 20 px white pad, Otsu + gated HSV/LAB assist, background-aware hole filling | **Completed & Integrated** (1,410 images, `0` errors) |
+| **Member 2** | [`src/contours.py`](src/contours.py) | `analyze_contours(binary_mask, original)` — `cv2.RETR_EXTERNAL` + `cv2.CHAIN_APPROX_NONE`, extracts `main_contour`, `boundary_points`, `area`, `perimeter`, `contour_image` | **Completed & Integrated** |
+| **Member 3** | [`src/chain_and_hull.py`](src/chain_and_hull.py) | `compute_chain_and_hull(main_contour, area, original)` — 8-direction Freeman Chain Code (with wrap-around), `convex_hull`, `hull_area`, `solidity`, `hull_image` | **Completed & Integrated** |
+| **Member 4** | [`src/descriptors.py`](src/descriptors.py) | `compute_descriptors(main_contour, area, perimeter, hull_area, solidity)` — `circularity`, `aspect_ratio`, `extent`, `elongation`, `equivalent_diameter`, `bounding_box`, `measurements_table` | **Completed & Integrated** |
+| **Member 5** | [`app.py`](app.py), [`src/pipeline.py`](src/pipeline.py), [`web/`](web/) | End-to-end pipeline orchestrator + live FastAPI & Vanilla HTML/CSS/JS Desktop CV Studio | **Completed & Integrated** (M1–M4 all live) |
 
 ### Exact Data Contract & Non-Negotiable Rules
 
@@ -112,15 +105,14 @@ Validated read-only across all 30 species folders (`Train/Leaf 0..14` & `Test/Le
 > **IMPORTANT FOR MEMBERS 2, 3 & 5:**  
 > Always draw contours, convex hulls, bounding boxes, and GUI overlays directly on **`res["original"]`** — **never** on a fresh `cv2.imread(image_path)`! `res["original"]` is resized and 20 px-padded so its `(H, W)` coordinates align **pixel-for-pixel** with `res["binary_mask"]`.
 
-### Quick-Start for Member 3 (Chain Code & Convex Hull)
+### End-to-End Python Quick-Start
 
 ```python
-from src.preprocessing import preprocess_and_segment
-from src.contours import analyze_contours
+from src.pipeline import run_full_analysis
 
-s1 = preprocess_and_segment(r"E:\Swedish\Train\Leaf 0\1000.jpg")
-s2 = analyze_contours(s1["binary_mask"], s1["original"])
-# Pass s2["main_contour"], s2["area"], s1["original"] into compute_chain_and_hull()
+result = run_full_analysis(r"E:\Swedish\Train\Leaf 9\1908.jpg")
+print(result["descriptors"]["measurements_table"])
+print("Chain code length:", len(result["chain_and_hull"]["chain_code"]))
 ```
 
 ---
@@ -139,15 +131,17 @@ leaf-analysis/
 │   └── validate_dataset.py     # Full-dataset batch validator & visual debugger
 ├── src/
 │   ├── __init__.py
-│   ├── preprocessing.py        # Member 1: Classical preprocessing & segmentation (complete)
-│   ├── contours.py             # Member 2: Contour detection & 8-connected boundary (complete)
-│   ├── chain_and_hull.py       # Member 3: Freeman Chain Code & Convex Hull (stub)
-│   ├── descriptors.py          # Member 4: Geometric shape descriptors (stub)
+│   ├── preprocessing.py        # Member 1: Classical preprocessing & segmentation
+│   ├── contours.py             # Member 2: Contour detection & 8-connected boundary
+│   ├── chain_and_hull.py       # Member 3: Freeman Chain Code & Convex Hull
+│   ├── descriptors.py          # Member 4: Geometric shape descriptors
 │   └── pipeline.py             # Member 5: End-to-end pipeline orchestrator (Members 1 -> 4)
 ├── tests/
 │   ├── test_preprocessing.py   # Member 1 unit & contract tests (7 tests)
 │   ├── test_contours.py        # Member 2 contour, 8-connectivity & guard tests (6 tests)
-│   └── test_web_api.py         # FastAPI backend & auto-activation tests (5 tests)
+│   ├── test_chain_and_hull.py  # Member 3 Freeman Chain Code & Convex Hull tests (4 tests)
+│   ├── test_descriptors.py     # Member 4 geometric shape descriptor tests (3 tests)
+│   └── test_web_api.py         # FastAPI backend end-to-end tests (5 tests)
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -167,12 +161,11 @@ Launch the FastAPI server and open **`http://127.0.0.1:8000`** in your browser:
 uvicorn app:app --reload
 ```
 
-- **Live now (M1 & M2):** Upload any `.jpg`, `.png`, or `.tif`/`.tiff` leaf scan (or click **Run Sample**) to inspect all 5 Member 1 preprocessing stages plus Member 2's **Contour Overlay**, **Area (px²)**, and **Perimeter (px)**, compare layers with the **Before/After Split Slider**, zoom to full resolution, and export metrics to **CSV** or **JSON**.
-- **Auto-activating stubs (M3 & M4):** `chain_and_hull.py` and `descriptors.py` gracefully show `Pending` in the UI and automatically activate the moment teammates merge their PRs.
+Upload any `.jpg`, `.png`, or `.tif`/`.tiff` leaf scan (or click **Run Sample**) to inspect all **7 visual stages** (`Original`, `Grayscale`, `Raw Otsu`, `Final Mask`, `Segmented`, `Contours`, `Convex Hull`), compare layers with the **Before/After Split Slider**, zoom to full resolution, inspect the **Freeman 8-Direction Chain Code** and directional histogram, and export all geometric measurements to **CSV** or **JSON**.
 
 ### Testing & Verification
 
-Run the full automated test suite (**18 passing tests** across `test_preprocessing.py`, `test_contours.py`, and `test_web_api.py`):
+Run the full automated test suite (**25 passing tests** across `test_preprocessing.py`, `test_contours.py`, `test_chain_and_hull.py`, `test_descriptors.py`, and `test_web_api.py`):
 
 ```powershell
 pytest -v
