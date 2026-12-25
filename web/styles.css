@@ -408,15 +408,6 @@ body {
   border-bottom-color: var(--accent);
 }
 
-.tab-code {
-  font-size: 10px;
-  color: var(--pending);
-}
-
-.stage-tab.is-ready .tab-code {
-  color: var(--accent);
-}
-
 .toolbar-right {
   display: flex;
   align-items: center;
