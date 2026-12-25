@@ -6,8 +6,8 @@ const STAGE_META = {
   binary_raw: { label: "Raw Otsu + Gated Assist", member: 1 },
   binary_mask: { label: "Final Mask", member: 1 },
   segmented_leaf: { label: "Segmented Leaf", member: 1 },
-  contour_image: { label: "Contours (Member 2)", member: 2 },
-  hull_image: { label: "Convex Hull (Member 3)", member: 3 },
+  contour_image: { label: "Contours", member: 2 },
+  hull_image: { label: "Convex Hull", member: 3 },
 };
 
 const DIR_ARROWS = ["→", "↗", "↑", "↖", "←", "↙", "↓", "↘"];
@@ -594,9 +594,37 @@ function bindEvents() {
 }
 
 /* ---------- Boot ---------- */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   bindEvents();
   initCompareSlider();
-  loadHealth();
-  loadSamples();
+
+  const params = new URLSearchParams(window.location.search);
+  const reqStage = params.get("stage");
+  const reqMode = params.get("mode");
+  const reqTarget = params.get("target");
+  const reqSample = params.get("sample");
+
+  if (reqStage && STAGE_META[reqStage]) {
+    state.activeStage = reqStage;
+    el.stageTabs.querySelectorAll(".stage-tab").forEach((t) => {
+      t.classList.toggle("is-active", t.dataset.stage === reqStage);
+    });
+  }
+  if (reqTarget && STAGE_META[reqTarget]) {
+    state.compareTarget = reqTarget;
+    el.compareControls.querySelectorAll("[data-compare-target]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.compareTarget === reqTarget);
+    });
+  }
+  if (reqMode === "compare") {
+    state.viewMode = "compare";
+    el.modeSingleBtn.classList.remove("is-active");
+    el.modeCompareBtn.classList.add("is-active");
+  }
+
+  await Promise.all([loadHealth(), loadSamples()]);
+
+  if (reqSample && state.samples.some((s) => s.id === reqSample)) {
+    await runSampleAnalysis(reqSample);
+  }
 });
