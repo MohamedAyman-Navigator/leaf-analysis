@@ -505,6 +505,10 @@ body {
   letter-spacing: 0.06em;
 }
 
+.pending-tag.is-ready {
+  color: var(--accent);
+}
+
 .single-stage-view {
   display: inline-flex;
   align-items: center;

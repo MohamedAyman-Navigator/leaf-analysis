@@ -234,37 +234,37 @@
                 <tr class="group-row"><td colspan="2">Contour &amp; Hull</td></tr>
                 <tr>
                   <td>Area (px&sup2;)</td>
-                  <td class="val mono is-muted" data-metric="area">Pending</td>
+                  <td class="val mono is-muted" data-metric="area" data-stage-group="m2">—</td>
                 </tr>
                 <tr>
                   <td>Perimeter (px)</td>
-                  <td class="val mono is-muted" data-metric="perimeter">Pending</td>
+                  <td class="val mono is-muted" data-metric="perimeter" data-stage-group="m2">—</td>
                 </tr>
                 <tr>
                   <td>Convex Hull Area (px&sup2;)</td>
-                  <td class="val mono is-muted" data-metric="hull_area">Pending</td>
+                  <td class="val mono is-muted" data-metric="hull_area" data-stage-group="m3">—</td>
                 </tr>
                 <tr>
                   <td>Solidity</td>
-                  <td class="val mono is-muted" data-metric="solidity">Pending</td>
+                  <td class="val mono is-muted" data-metric="solidity" data-stage-group="m3">—</td>
                 </tr>
 
                 <tr class="group-row"><td colspan="2">Shape Descriptors</td></tr>
                 <tr>
                   <td>Circularity</td>
-                  <td class="val mono is-muted" data-metric="circularity">Pending</td>
+                  <td class="val mono is-muted" data-metric="circularity" data-stage-group="m4">—</td>
                 </tr>
                 <tr>
                   <td>Aspect Ratio</td>
-                  <td class="val mono is-muted" data-metric="aspect_ratio">Pending</td>
+                  <td class="val mono is-muted" data-metric="aspect_ratio" data-stage-group="m4">—</td>
                 </tr>
                 <tr>
                   <td>Extent</td>
-                  <td class="val mono is-muted" data-metric="extent">Pending</td>
+                  <td class="val mono is-muted" data-metric="extent" data-stage-group="m4">—</td>
                 </tr>
                 <tr>
                   <td>Equivalent Diameter (px)</td>
-                  <td class="val mono is-muted" data-metric="equivalent_diameter">Pending</td>
+                  <td class="val mono is-muted" data-metric="equivalent_diameter" data-stage-group="m4">—</td>
                 </tr>
               </tbody>
             </table>
@@ -276,15 +276,15 @@
           <div class="pane-head">
             <h2 class="pane-label">Freeman Chain Code</h2>
             <div class="head-actions">
-              <span id="chainLengthBadge" class="mono muted-tag">Pending</span>
+              <span id="chainLengthBadge" class="mono muted-tag">—</span>
               <button id="copyChainBtn" class="btn btn-ghost btn-xs" type="button" disabled>Copy</button>
             </div>
           </div>
 
           <div id="chainPendingState" class="chain-pending">
-            <span class="pending-tag mono">M3 PENDING</span>
-            <p>
-              Awaiting <code>compute_chain_and_hull()</code> in <code>src/chain_and_hull.py</code>.
+            <span id="chainPendingTag" class="pending-tag mono is-ready">READY</span>
+            <p id="chainPendingMsg">
+              Load a leaf to compute Freeman Chain Code.
             </p>
           </div>
 

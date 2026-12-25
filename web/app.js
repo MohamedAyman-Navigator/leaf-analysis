@@ -58,6 +58,8 @@ const el = {
   chainLengthBadge: document.getElementById("chainLengthBadge"),
   copyChainBtn: document.getElementById("copyChainBtn"),
   chainPendingState: document.getElementById("chainPendingState"),
+  chainPendingTag: document.getElementById("chainPendingTag"),
+  chainPendingMsg: document.getElementById("chainPendingMsg"),
   chainActiveState: document.getElementById("chainActiveState"),
   chainCodeBox: document.getElementById("chainCodeBox"),
   chainFreqChart: document.getElementById("chainFreqChart"),
@@ -107,6 +109,40 @@ function updateStatusStrip(modules) {
     item.classList.toggle("is-pending", !isActive);
     item.title = `${info.module || key.toUpperCase()} — ${isActive ? "Active" : "Pending"}`;
     item.innerHTML = `${key.toUpperCase()} <span class="status-glyph">${isActive ? "●" : "○"}</span>`;
+  }
+
+  // Update M2/M3 stage tab tag colors immediately from /api/health
+  const m2Active = modules.m2?.status === "active";
+  const m3Active = modules.m3?.status === "active";
+  const m2Tab = el.stageTabs.querySelector('[data-stage="contour_image"]');
+  const m3Tab = el.stageTabs.querySelector('[data-stage="hull_image"]');
+  if (m2Tab) m2Tab.classList.toggle("is-ready", m2Active);
+  if (m3Tab) m3Tab.classList.toggle("is-ready", m3Active);
+
+  // Sync initial empty-state placeholders before any leaf is loaded
+  if (!state.analysis) {
+    for (const key of ["m2", "m3", "m4"]) {
+      const isActive = modules[key]?.status === "active";
+      el.metricsTableBody
+        .querySelectorAll(`[data-stage-group="${key}"]`)
+        .forEach((cell) => {
+          cell.textContent = isActive ? "—" : "Pending";
+          cell.classList.add("is-muted");
+        });
+    }
+
+    if (m3Active) {
+      el.chainLengthBadge.textContent = "—";
+      el.chainPendingTag.textContent = "READY";
+      el.chainPendingTag.classList.add("is-ready");
+      el.chainPendingMsg.textContent = "Load a leaf to compute Freeman Chain Code.";
+    } else {
+      el.chainLengthBadge.textContent = "Pending";
+      el.chainPendingTag.textContent = "M3 PENDING";
+      el.chainPendingTag.classList.remove("is-ready");
+      el.chainPendingMsg.innerHTML =
+        "Awaiting <code>compute_chain_and_hull()</code> in <code>src/chain_and_hull.py</code>.";
+    }
   }
 }
 
