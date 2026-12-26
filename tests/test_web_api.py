@@ -26,6 +26,16 @@ def test_serve_index_html() -> None:
     assert "/static/app.js" in res.text
 
 
+def test_serve_favicons() -> None:
+    res_png = client.get("/favicon.png")
+    assert res_png.status_code == 200
+    assert res_png.headers["content-type"].startswith("image/png")
+
+    res_ico = client.get("/favicon.ico")
+    assert res_ico.status_code == 200
+    assert len(res_ico.content) > 0
+
+
 def test_health_endpoint_reports_module_statuses() -> None:
     res = client.get("/api/health")
     assert res.status_code == 200

@@ -318,6 +318,24 @@ async def serve_index() -> FileResponse:
     return FileResponse(str(index_path))
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+async def serve_favicon_ico() -> FileResponse:
+    """Serve the multi-size browser favicon (.ico)."""
+    ico_path = WEB_DIR / "favicon.ico"
+    if not ico_path.is_file():
+        raise HTTPException(status_code=404, detail="web/favicon.ico not found.")
+    return FileResponse(str(ico_path), media_type="image/x-icon")
+
+
+@app.get("/favicon.png", include_in_schema=False)
+async def serve_favicon_png() -> FileResponse:
+    """Serve the 192x192 PNG favicon."""
+    png_path = WEB_DIR / "favicon.png"
+    if not png_path.is_file():
+        raise HTTPException(status_code=404, detail="web/favicon.png not found.")
+    return FileResponse(str(png_path), media_type="image/png")
+
+
 @app.get("/api/health")
 async def api_health() -> JSONResponse:
     """Report backend status and active/pending state for Members 1-4."""
