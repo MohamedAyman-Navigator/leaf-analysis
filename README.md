@@ -1,13 +1,21 @@
-# Leaf Shape Analysis System
-
-![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![OpenCV 4.10](https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white)
-![NumPy 1.26](https://img.shields.io/badge/NumPy-1.26-013243?logo=numpy&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Web%20Studio-009688?logo=fastapi&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-25%20Passed-0A9EDC?logo=pytest&logoColor=white)
-![Classical CV](https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32)
-
-A pure classical Computer Vision pipeline and interactive desktop-style web studio for botanical leaf segmentation, boundary extraction, Freeman 8-direction Chain Code encoding, convex hull geometry, and scale-invariant shape analysis—built exclusively with **Python, OpenCV, and NumPy** (zero Machine Learning or Deep Learning). Validated end-to-end across all **1,410 images** of the Swedish Leaf dataset with **0 errors and 0 anomalies**.
+<div align="center">
+  <img src="web/favicon.png" alt="Leaf Shape Analysis System Logo" width="80" />
+  <h1>Leaf Shape Analysis System</h1>
+  <p>
+    A pure classical Computer Vision pipeline and interactive desktop-style web studio for botanical leaf segmentation, boundary extraction, Freeman 8-direction Chain Code encoding, convex hull geometry, and scale-invariant shape analysis—built exclusively with <strong>Python, OpenCV, and NumPy</strong> (zero Machine Learning or Deep Learning).
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" />
+    <img src="https://img.shields.io/badge/OpenCV-4.10-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV 4.10" />
+    <img src="https://img.shields.io/badge/NumPy-1.26-013243?logo=numpy&logoColor=white" alt="NumPy 1.26" />
+    <img src="https://img.shields.io/badge/FastAPI-Web%20Studio-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/Pytest-26%20Passed-0A9EDC?logo=pytest&logoColor=white" alt="Pytest 26 Passed" />
+    <img src="https://img.shields.io/badge/Classical%20CV-No%20ML%2FDL-2E7D32" alt="Classical CV" />
+  </p>
+  <p>
+    Validated end-to-end across all <strong>1,410 images</strong> of the Swedish Leaf dataset with <strong>0 errors and 0 anomalies</strong>.
+  </p>
+</div>
 
 ---
 
